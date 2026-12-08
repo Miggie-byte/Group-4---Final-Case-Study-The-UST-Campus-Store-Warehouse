@@ -161,7 +161,7 @@ $$;
 
 SELECT * FROM mart.load_fct_sales_from_int();
 
--- Evidence 1.4: Fact count and verification that no fact row has a missing or wrong key
+-- 1.4: Fact count and verification that no fact row has a missing or wrong key
 SELECT count(*) AS fct_sales_rows FROM mart.fct_sales;
 
 SELECT
@@ -177,7 +177,7 @@ LEFT JOIN mart.dim_branch b     ON b.branch_key = f.branch_key
 LEFT JOIN mart.dim_product p    ON p.product_key = f.product_key
 LEFT JOIN mart.dim_customer c   ON c.customer_key = f.customer_key;
 
--- Evidence 1.10: EXPLAIN (ANALYZE, BUFFERS) of the fact load lookup query
+-- 1.10: EXPLAIN (ANALYZE, BUFFERS) of the fact load lookup query
 EXPLAIN (ANALYZE, BUFFERS)
 SELECT
     s.receipt_no, s.line_no, d.date_key, d.term_key, b.branch_key, p.product_key,
